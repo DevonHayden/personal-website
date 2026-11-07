@@ -1,3 +1,5 @@
+/* ===== ALL PAGES ===== */
+
 *,
 *::before,
 *::after {
@@ -5,50 +7,10 @@
     padding: 0;
     box-sizing: border-box;
 }
-
-
-
-.home-page{
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
 body{
     background-color: black;
     color: white;
     font-family: 'Times new roman', Courier, monospace;
-}
-
-
-header{
-    font-size: 30px;
-    background-image: url("../assets/temple-image.png");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    padding: 100px;
-    width: 100%;
-}
-h1{
-    display:flex;
-    gap: 120px;
-}
-.title{
-    flex: 1;
-    text-align: left;
-}
-.name{
-    flex: 1;
-    text-align: right;
-}
-#subheader{
-    display: flex;
-    justify-content: center;
-    color: white;
-   margin-top: 20px;
-    font-size: 20px;
 }
 
 footer{
@@ -59,27 +21,11 @@ footer{
     display: flex;
     justify-content: center;
     gap: 20px;
+    padding-bottom: 10px;
 }
-
-
 
 a{
     color: white;
-    text-decoration: none;
-}
-
-.links{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-top: 200px;
-    font-size: 25px;
-    gap: 20px;
-}
-
-.links a:hover{
-    color: red;
     text-decoration: none;
 }
 
@@ -91,3 +37,62 @@ a{
     color: blue;
     text-decoration: none;
 }
+
+/* ===== HOME PAGE ===== */
+.home-page{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.home-page header{
+    font-size: 30px;
+    background-image: url("../assets/temple-image.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 100px;
+    width: 100%;
+}
+
+.home-page h1{
+    display:flex;
+    gap: 120px;
+}
+.home-page .title{
+    flex: 1;
+    text-align: left;
+}
+.home-page .name{
+    flex: 1;
+    text-align: right;
+}
+.home-page #subheader{
+    display: flex;
+    justify-content: center;
+    color: white;
+   margin-top: 20px;
+    font-size: 20px;
+}
+
+
+.home-page .links{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 200px;
+    font-size: 25px;
+    gap: 20px;
+}
+
+.home-page .links a:hover{
+    color: red;
+    text-decoration: none;
+}
+/* ===== Contact PAGE ===== */
+
