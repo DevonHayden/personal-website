@@ -53,13 +53,37 @@ if (menu) {
 // ===== PROJECTS PAGE: flip cards =====
 // Clicking a card (or its "Flip me" button) turns it over.
 // Clicking a link on the back opens the link instead of flipping.
+// The side facing away is made "inert", so keyboard users can't Tab
+// onto links they can't see.
 
 document.querySelectorAll(".flip-card").forEach(function (card) {
+    const front = card.querySelector(".flip-front");
+    const back = card.querySelector(".flip-back");
+
+    function updateHiddenSide() {
+        const flipped = card.classList.contains("flipped");
+        front.inert = flipped;  // front is turned away when flipped
+        back.inert = !flipped;  // back is turned away when not flipped
+    }
+
+    updateHiddenSide(); // the back starts hidden
+
     card.addEventListener("click", function (event) {
         if (event.target.closest("a")) {
             return; // it's a link like "View on GitHub", let it work normally
         }
+
+        // remember if the keyboard was on this card's "Flip" button
+        const usedButton = event.target.closest(".flip-button") !== null;
+
         card.classList.toggle("flipped");
+        updateHiddenSide();
+
+        // keep keyboard focus on the side you can now see
+        if (usedButton) {
+            const visibleSide = card.classList.contains("flipped") ? back : front;
+            visibleSide.querySelector(".flip-button").focus();
+        }
     });
 });
 
@@ -69,12 +93,26 @@ document.querySelectorAll(".flip-card").forEach(function (card) {
 const copyButton = document.querySelector(".copy-email");
 
 if (copyButton) {
+    function showMessage(text) {
+        copyButton.textContent = text;
+        setTimeout(function () {
+            copyButton.textContent = "Copy";
+        }, 2000);
+    }
+
     copyButton.addEventListener("click", function () {
-        navigator.clipboard.writeText(copyButton.dataset.email).then(function () {
-            copyButton.textContent = "Copied!";
-            setTimeout(function () {
-                copyButton.textContent = "Copy";
-            }, 2000);
-        });
+        // some browsers block copying (or don't support it), so handle that too
+        if (!navigator.clipboard) {
+            showMessage("Couldn't copy");
+            return;
+        }
+
+        navigator.clipboard.writeText(copyButton.dataset.email)
+            .then(function () {
+                showMessage("Copied!");
+            })
+            .catch(function () {
+                showMessage("Couldn't copy");
+            });
     });
 }

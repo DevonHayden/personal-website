@@ -10,7 +10,8 @@
 body{
     background-color: black;
     color: white;
-    font-family: 'Times new roman', Courier, monospace;
+    /* "serif" is the backup for phones (like Android) that don't have Times New Roman */
+    font-family: 'Times New Roman', Times, serif;
 }
 
 footer{
@@ -36,8 +37,12 @@ a{
 }
 
 .linkedin:hover{
-    color: blue;
-    text-decoration: none;
+    color: #4ea1ff; /* lighter blue so it's readable on black */
+}
+
+/* keeps short phrases like "5-person" from splitting across two lines */
+.nowrap{
+    white-space: nowrap;
 }
 
 /* ===== HOME PAGE ===== */
@@ -45,25 +50,35 @@ a{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
 }
 
-
-
+/* margin-top: auto on the header AND the footer splits the empty space evenly,
+   so the title + menu stay centered and the footer sits at the bottom.
+   On short screens there's no empty space, so the footer just follows the menu
+   instead of covering it. */
 .home-page header{
+    margin-top: auto;
     font-size: 30px;
     background-image: url("../assets/temple-image.png");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-    padding: 100px;
+    padding: 100px 40px;
     width: 100%;
 }
 
+.home-page footer{
+    position: static;
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+/* the name shrinks a little on smaller laptops so it never wraps beside the T */
 .home-page h1{
-    display:flex;
+    display: flex;
     gap: 120px;
+    font-size: clamp(32px, 4.2vw, 60px);
 }
 .home-page .title{
     flex: 1;
@@ -74,18 +89,21 @@ a{
     text-align: right;
 }
 .home-page #subheader{
-    display: flex;
-    justify-content: center;
-    color: white;
-   margin-top: 20px;
+    margin-top: 20px;
+    padding: 0 16px; /* keeps it off the screen edges on small phones */
     font-size: 20px;
+    text-align: center;
 }
 
+.home-page main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
 .home-page .links{
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     margin-top: 200px;
     font-size: 25px;
@@ -101,7 +119,6 @@ a{
 .home-page .links a:hover,
 .home-page .links a.selected{
     color: red;
-    text-decoration: none;
     background: linear-gradient(90deg, transparent, rgba(158, 27, 52, 0.35), transparent);
     outline: none;
 }
@@ -123,7 +140,7 @@ a{
     .home-page h1{
         flex-direction: column;
         gap: 12px;
-        font-size: 40px;
+        font-size: clamp(28px, 10vw, 40px); /* smaller on narrow phones so it fits */
     }
 
     .home-page .name,
@@ -133,6 +150,22 @@ a{
 
     .home-page .links{
         margin-top: 60px;
+    }
+}
+
+/* short laptop screens: less empty space so the whole menu fits without scrolling */
+@media (max-height: 800px) and (min-width: 769px){
+    .home-page header{
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .home-page .links{
+        margin-top: 60px;
+    }
+
+    .home-page .menu-hint{
+        margin-top: 20px;
     }
 }
 
@@ -157,6 +190,7 @@ a{
     font-size: 26px;
     text-transform: uppercase;
     letter-spacing: 3px;
+    white-space: nowrap; /* keep your name on one line */
 }
 
 /* small Temple T to the left of your name */
@@ -176,6 +210,10 @@ a{
     align-items: center;
     gap: 30px;
     font-size: 18px;
+}
+
+.inner-page nav a{
+    white-space: nowrap; /* "Download Resume" stays on one line */
 }
 
 .inner-page nav a:hover,
@@ -370,8 +408,8 @@ a{
     color: red;
 }
 
-/* phones: stack everything into one column */
-@media (max-width: 768px){
+/* tablets and small laptops: top bar stacks, and the resume becomes one column */
+@media (max-width: 1000px){
     .inner-page header{
         flex-direction: column;
         gap: 12px;
@@ -383,12 +421,15 @@ a{
         gap: 16px;
     }
 
-    .inner-page main{
-        padding: 24px 16px 100px;
-    }
-
     .resume-page main{
         grid-template-columns: 1fr;
+    }
+}
+
+/* phones: less padding around the page */
+@media (max-width: 768px){
+    .inner-page main{
+        padding: 24px 16px 100px;
     }
 }
 
@@ -397,7 +438,7 @@ a{
 /* cards fill the row: side by side on a laptop, stacked on smaller screens */
 .projects-page .project-grid{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
     gap: 30px;
 }
 
