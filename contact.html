@@ -1,38 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Devon Hayden, Computer Science student at Temple University.">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 
-     <title>Contact Information</title>
+    <title>Contact | Devon Hayden</title>
+</head>
 
-    </head>
-
-<body class="inner-page" class="contact-page">
+<body class="inner-page contact-page">
     <header>
-        <h1>About me</h1>
-        <p>Temple University CS Major, CO 2029</p>
-     </header>
-    
-     <nav>
-        <a href="index.html">Home</a>
-        <a href ="contact.html">Contact</a>
-        <a href ="projects.html">Projects</a>
-        <a href ="resume.html">Resume</a>
-     </nav>
-        <main>
+        <h1>
+            <a href="index.html">
+                <img class="temple-icon" src="assets/temple-image.png" alt="">
+                Devon Hayden
+            </a>
+        </h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.html">Resume</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+            <a class="download-link" href="assets/DevonHaydenResumeCS.pdf" download>Download Resume</a>
+        </nav>
+    </header>
 
-        </main>
+    <main>
+        <section class="panel contact-card">
+            <h2>Contact User</h2>
+
+            <!-- to change the photo later, replace assets/devon-headshot.jpg with a new square image -->
+            <img class="portrait" src="assets/devon-headshot.jpg" alt="Photo of Devon Hayden">
+
+            <p class="contact-intro">
+                I'm a Computer Science student at Temple University looking for CS internships,
+                lab or research work, and other chances to get hands-on experience. If you have an
+                opportunity, a project you could use help on, or just want to connect, send me a message.
+            </p>
+
+            <dl class="contact-list">
+                <dt>Email</dt>
+                <dd>
+                    <a href="mailto:dhayden0903@gmail.com">dhayden0903@gmail.com</a>
+                    <button class="copy-email" type="button" data-email="dhayden0903@gmail.com">Copy</button>
+                </dd>
+
+                <dt>LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/devon-hayden-90823027b" target="_blank">linkedin.com/in/devon-hayden</a></dd>
+
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/DevonHayden" target="_blank">github.com/DevonHayden</a></dd>
+
+                <dt>Location</dt>
+                <dd>Philadelphia, PA</dd>
+            </dl>
+
+            <a class="button send-button" href="mailto:dhayden0903@gmail.com">Send Me an Email</a>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy; 2026 Devon Hayden.</p>
-        <p><a target="_blank" href="https://github.com/DevonHayden">GitHub</a></p>
-        <p><a target="_blank" href="https://www.linkedin.com/in/devon-hayden">LinkedIn</a></p>
+        <p>&copy; <span class="year">2026</span> Devon Hayden.</p>
+        <p><a class="git" target="_blank" href="https://github.com/DevonHayden">GitHub</a></p>
+        <p><a class="linkedin" target="_blank" href="https://www.linkedin.com/in/devon-hayden-90823027b">LinkedIn</a></p>
     </footer>
- </body>
+</body>
 
-    
 </html>

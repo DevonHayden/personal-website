@@ -1,39 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by Devon Hayden: Waterway Tours and LeetCode Grinder.">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 
-     <title>Projects</title>
+    <title>Projects | Devon Hayden</title>
+</head>
 
-    </head>
-
-<body class="inner-page" class="projects-page">
+<body class="inner-page projects-page">
     <header>
-        <h1>Devon Hayden | Software Engineer</h1>
-        <p>Temple University CS Major, CO 2029</p>
-     </header>
-    
-     <nav>
-        <a href="index.html">Home</a>
-        <a href ="contact.html">Contact</a>
-        <a href ="projects.html">Projects</a>
-        <a href ="resume.html">Resume</a>
-        <a href ="projects.html">Download My Resume !</a>
-     </nav>
-        <main>
+        <h1>
+            <a href="index.html">
+                <img class="temple-icon" src="assets/temple-image.png" alt="">
+                Devon Hayden
+            </a>
+        </h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="resume.html">Resume</a>
+            <a href="contact.html">Contact</a>
+            <a class="download-link" href="assets/DevonHaydenResumeCS.pdf" download>Download Resume</a>
+        </nav>
+    </header>
 
-        </main>
+    <main>
+        <section class="page-intro">
+            <h2>Inventory</h2>
+            <p class="label">Projects</p>
+            <p>Things I've built, from hackathon apps to full-stack tools.</p>
+        </section>
+
+        <div class="project-grid">
+            <!-- Project 1: click the card to flip it (see main.js) -->
+            <article class="flip-card">
+                <div class="flip-inner">
+
+                    <!-- FRONT: the facts -->
+                    <div class="flip-front panel">
+                        <p class="badge">2 Awards · OwlHacks 2026</p>
+                        <h3>Waterway Tours</h3>
+                        <p class="project-desc">
+                            A SwiftUI iOS app for self-guided audio tours of the Philadelphia waterfront,
+                            built by my 5-person team at OwlHacks 2026.
+                        </p>
+                        <ul class="project-points">
+                            <li>CoreLocation geofencing and MapKit detect when you reach each stop on the tour and trigger narration and trivia</li>
+                            <li>The Google Gemini API writes facts and trivia about each landmark on the route as you arrive, and caches them on the phone so a stop never makes the same request twice</li>
+                            <li>ElevenLabs text-to-speech gives users 10+ narrator voices to choose from, so the tour can sound the way they want, and falls back to the built-in iOS voice if the API fails</li>
+                            <li>Won 2nd Place in the Philly Special Track and Best Use of Gemini AI on the MLH Track</li>
+                        </ul>
+                        <button class="flip-button" type="button">Flip me &#8635;</button>
+                    </div>
+
+                    <!-- BACK: tech stack + link -->
+                    <div class="flip-back panel">
+                        <h3>Tech Stack</h3>
+                        <p class="stack-group">Language &amp; UI</p>
+                        <ul class="tags">
+                            <li>Swift</li>
+                            <li>SwiftUI</li>
+                        </ul>
+                        <p class="stack-group">Location &amp; Maps</p>
+                        <ul class="tags">
+                            <li>CoreLocation</li>
+                            <li>MapKit</li>
+                        </ul>
+                        <p class="stack-group">AI &amp; Voice</p>
+                        <ul class="tags">
+                            <li>Google Gemini API</li>
+                            <li>ElevenLabs API</li>
+                            <li>iOS Speech</li>
+                        </ul>
+                        <div class="project-links">
+                            <a class="button" href="https://github.com/RilDuffy0922/Philly-Tour-App" target="_blank">View on GitHub</a>
+                        </div>
+                        <button class="flip-button" type="button">&#8634; Flip back</button>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="flip-card">
+                <div class="flip-inner">
+
+                    <!-- FRONT: the facts -->
+                    <div class="flip-front panel">
+                        <p class="badge">Full Stack</p>
+                        <h3>LeetCode Grinder</h3>
+                        <p class="project-desc">
+                            A full-stack study tracker for logging and reviewing LeetCode problems.
+                        </p>
+                        <ul class="project-points">
+                            <li>JWT/bcrypt login and a REST API for problems, a review queue, real-time search, and filtering</li>
+                            <li>Progress dashboard built with Prisma aggregations, plus an algorithm-pattern cheat sheet</li>
+                            <li>API hardened with input validation, ownership checks, security headers, and rate limiting</li>
+                            <li>Deployed on Vercel (frontend), Render (API), and Supabase (PostgreSQL)</li>
+                        </ul>
+                        <button class="flip-button" type="button">Flip me &#8635;</button>
+                    </div>
+
+                    <!-- BACK: tech stack + link -->
+                    <div class="flip-back panel">
+                        <h3>Tech Stack</h3>
+                        <p class="stack-group">Frontend</p>
+                        <ul class="tags">
+                            <li>React</li>
+                            <li>Tailwind CSS</li>
+                        </ul>
+                        <p class="stack-group">Backend</p>
+                        <ul class="tags">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>Prisma</li>
+                            <li>PostgreSQL</li>
+                        </ul>
+                        <p class="stack-group">Security</p>
+                        <ul class="tags">
+                            <li>JWT</li>
+                            <li>bcrypt</li>
+                            <li>Helmet</li>
+                        </ul>
+                        <p class="stack-group">Deployment</p>
+                        <ul class="tags">
+                            <li>Vercel</li>
+                            <li>Render</li>
+                            <li>Supabase</li>
+                        </ul>
+                        <div class="project-links">
+                            <!-- Live Demo removed until the server error is fixed -->
+                            <a class="button" href="https://github.com/DevonHayden/LeetCode-Grinder" target="_blank">View on GitHub</a>
+                        </div>
+                        <button class="flip-button" type="button">&#8634; Flip back</button>
+                    </div>
+
+                </div>
+            </article>
+        </div>
+    </main>
+
     <footer>
-        <p>&copy; 2026 Devon Hayden.</p>
-        <p><a target="_blank" href="https://github.com/DevonHayden">GitHub</a></p>
-        <p><a target="_blank" href="https://www.linkedin.com/in/devon-hayden">LinkedIn</a></p>
+        <p>&copy; <span class="year">2026</span> Devon Hayden.</p>
+        <p><a class="git" target="_blank" href="https://github.com/DevonHayden">GitHub</a></p>
+        <p><a class="linkedin" target="_blank" href="https://www.linkedin.com/in/devon-hayden-90823027b">LinkedIn</a></p>
     </footer>
- </body>
+</body>
 
-    
 </html>

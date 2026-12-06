@@ -21,7 +21,9 @@ footer{
     display: flex;
     justify-content: center;
     gap: 20px;
+    padding-top: 10px;
     padding-bottom: 10px;
+    background-color: black; /* so page content doesn't show through the footer when you scroll */
 }
 
 a{
@@ -90,9 +92,502 @@ a{
     gap: 20px;
 }
 
-.home-page .links a:hover{
+.home-page .links a{
+    padding: 4px 80px; /* wide box so the glow band below has room to fade out */
+    transition: color 0.2s;
+}
+
+/* hovered option, or the one picked with the arrow keys (see main.js) */
+.home-page .links a:hover,
+.home-page .links a.selected{
     color: red;
     text-decoration: none;
+    background: linear-gradient(90deg, transparent, rgba(158, 27, 52, 0.35), transparent);
+    outline: none;
 }
-/* ===== Contact PAGE ===== */
+
+.home-page .menu-hint{
+    margin-top: 30px;
+    color: #666;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* phones: stack name and title over the T, and hide the keyboard hint */
+@media (max-width: 768px){
+    .home-page header{
+        padding: 60px 16px;
+    }
+
+    .home-page h1{
+        flex-direction: column;
+        gap: 12px;
+        font-size: 40px;
+    }
+
+    .home-page .name,
+    .home-page .title{
+        text-align: center;
+    }
+
+    .home-page .links{
+        margin-top: 60px;
+    }
+}
+
+@media (hover: none){
+    .home-page .menu-hint{
+        display: none;
+    }
+}
+
+/* ===== INNER PAGES (Resume, Projects, Contact) ===== */
+
+/* top bar: name on the left, links on the right */
+.inner-page header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid #333;
+}
+
+.inner-page header h1{
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* small Temple T to the left of your name */
+.inner-page header h1 a{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.inner-page .temple-icon{
+    height: 34px;
+    width: auto;
+}
+
+.inner-page nav{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 18px;
+}
+
+.inner-page nav a:hover,
+.inner-page header h1 a:hover{
+    color: red;
+}
+
+/* underline the link for the page you're on */
+.inner-page nav a[aria-current="page"]{
+    border-bottom: 2px solid #9e1b34;
+    padding-bottom: 2px;
+}
+
+/* links that look like buttons (Download Resume, GitHub, Live Demo...) */
+.inner-page .download-link,
+.inner-page .button{
+    border: 1px solid #9e1b34;
+    border-radius: 4px;
+    padding: 6px 14px;
+    transition: background-color 0.2s;
+}
+
+.inner-page .download-link:hover,
+.inner-page .button:hover{
+    background-color: #9e1b34; /* Temple red, same as the T */
+    color: white;
+}
+
+/* big page title at the top of Projects */
+.inner-page .page-intro{
+    margin-bottom: 30px;
+}
+
+.inner-page .page-intro h2{
+    font-size: 36px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.inner-page .page-intro .label{
+    margin-bottom: 10px;
+}
+
+/* skill tags (Resume and Projects) */
+.inner-page .tags{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.inner-page .tags li{
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 16px;
+}
+
+.inner-page .tags li:hover{
+    border-color: #9e1b34;
+}
+
+/* your photo on Resume and Contact */
+.inner-page .portrait{
+    display: block;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 24px;
+    object-fit: cover; /* fills the square without stretching the photo */
+    border: 2px solid #9e1b34;
+    border-radius: 8px;
+}
+
+/* keeps the content from stretching too wide, and leaves room for the footer */
+.inner-page main{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px 100px;
+    line-height: 1.5;
+}
+
+/* every box on the page */
+.inner-page .panel{
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+/* game name heading + small plain-name label under it */
+.inner-page .panel h2{
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 2px solid #9e1b34;
+    padding-bottom: 6px;
+}
+
+.inner-page .label{
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 6px 0 18px;
+}
+
+/* ===== RESUME PAGE ===== */
+
+/* two columns: character panel (1 part) and everything else (2 parts) */
+.resume-page main{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.resume-page .right-side{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Name / Class / Save Point... as two columns: label on the left, value on the right */
+.resume-page .stats{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+}
+
+.resume-page .stats dt{
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-top: 3px;
+}
+
+.resume-page .lore{
+    margin-top: 24px;
+    color: #ccc;
+}
+
+.resume-page .lore-title{
+    display: block;
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+/* trophies with a small red diamond in front */
+.resume-page .trophies{
+    list-style: none;
+}
+
+.resume-page .trophies li{
+    margin-bottom: 8px;
+}
+
+.resume-page .trophies li::before{
+    content: "◆ ";
+    color: #9e1b34;
+}
+
+/* quest log entries, separated by a thin line */
+.resume-page .quests{
+    list-style: none;
+}
+
+.resume-page .quests li + li{
+    border-top: 1px solid #333;
+    margin-top: 18px;
+    padding-top: 18px;
+}
+
+.resume-page .quests h3{
+    font-size: 20px;
+}
+
+.resume-page .quests .meta{
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.resume-page .quests a{
+    text-decoration: underline;
+}
+
+.resume-page .quests a:hover{
+    color: red;
+}
+
+/* phones: stack everything into one column */
+@media (max-width: 768px){
+    .inner-page header{
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .inner-page nav{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .inner-page main{
+        padding: 24px 16px 100px;
+    }
+
+    .resume-page main{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== PROJECTS PAGE ===== */
+
+/* cards fill the row: side by side on a laptop, stacked on smaller screens */
+.projects-page .project-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+}
+
+/* --- flip cards ---
+   .flip-card   = the spot on the page (gives the 3D depth)
+   .flip-inner  = the part that actually rotates
+   .flip-front / .flip-back = the two faces, stacked on top of each other */
+.projects-page .flip-card{
+    perspective: 1500px;
+    cursor: pointer;
+}
+
+.projects-page .flip-inner{
+    display: grid; /* both faces sit in the same grid cell, so the card is as tall as the taller face */
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s;
+}
+
+/* main.js adds the "flipped" class when you click the card */
+.projects-page .flip-card.flipped .flip-inner{
+    transform: rotateY(180deg);
+}
+
+.projects-page .flip-front,
+.projects-page .flip-back{
+    grid-area: 1 / 1;
+    backface-visibility: hidden; /* hide whichever face is turned away from you */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 18px;
+    transition: border-color 0.2s;
+}
+
+.projects-page .flip-back{
+    transform: rotateY(180deg); /* the back starts already turned around */
+}
+
+.projects-page .flip-card:hover .flip-front,
+.projects-page .flip-card:hover .flip-back{
+    border-color: #9e1b34;
+}
+
+/* "Flip me" / "Flip back" in the bottom-right corner */
+.projects-page .flip-button{
+    align-self: flex-end;
+    margin-top: auto; /* pushes it to the bottom of the card */
+    background: none;
+    border: none;
+    color: #888;
+    font-family: inherit;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.projects-page .flip-card:hover .flip-button{
+    color: red;
+}
+
+/* --- card content --- */
+.projects-page .badge{
+    align-self: flex-start;
+    border: 1px solid #9e1b34;
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.projects-page .flip-card h3{
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.projects-page .project-desc{
+    color: #ccc;
+}
+
+.projects-page .project-points{
+    padding-left: 22px;
+    color: #ccc;
+    font-size: 17px;
+}
+
+.projects-page .project-points li{
+    margin-bottom: 8px;
+}
+
+/* small headings on the back: Frontend, Backend... */
+.projects-page .stack-group{
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: -6px;
+}
+
+.projects-page .tags li{
+    font-size: 17px;
+}
+
+.projects-page .project-links{
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* phones: let cards be as narrow as the screen */
+@media (max-width: 768px){
+    .projects-page .project-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== CONTACT PAGE ===== */
+
+.contact-page .contact-card{
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* space under the heading now that the small label is gone */
+.contact-page .contact-card h2{
+    margin-bottom: 24px;
+}
+
+.contact-page .contact-intro{
+    color: #ccc;
+    margin-bottom: 24px;
+}
+
+/* Email / LinkedIn / GitHub / Location: label on the left, value on the right */
+.contact-page .contact-list{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px 20px;
+    margin-bottom: 30px;
+}
+
+.contact-page .contact-list dt{
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-top: 3px;
+}
+
+.contact-page .contact-list a{
+    text-decoration: underline;
+}
+
+.contact-page .contact-list a:hover{
+    color: red;
+}
+
+.contact-page .copy-email{
+    margin-left: 10px;
+    background: none;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 2px 10px;
+    cursor: pointer;
+}
+
+.contact-page .copy-email:hover{
+    border-color: #9e1b34;
+}
+
+.contact-page .send-button{
+    display: inline-block;
+}
+
+/* phones: stack the contact rows */
+@media (max-width: 768px){
+    .contact-page .contact-list{
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .contact-page .contact-list dd{
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+    }
+}
 

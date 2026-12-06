@@ -1,77 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume of Devon Hayden: skills, awards, and experience.">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 
-     <title>Resume | Devon Hayden</title>
-
-    </head>
+    <title>Resume | Devon Hayden</title>
+</head>
 
 <body class="inner-page resume-page">
     <header>
-      <h1>Devon Hayden</h1>
+        <h1>
+            <a href="index.html">
+                <img class="temple-icon" src="assets/temple-image.png" alt="">
+                Devon Hayden
+            </a>
+        </h1>
         <nav>
             <a href="index.html">Home</a>
-            <a href ="contact.html">Contact</a>
-            <a href ="projects.html">Projects</a>
-            <a href ="assets/DevonHaydenResumeCS.pdf" download>Download My Resume !</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.html" aria-current="page">Resume</a>
+            <a href="contact.html">Contact</a>
+            <a class="download-link" href="assets/DevonHaydenResumeCS.pdf" download>Download Resume</a>
         </nav>
-     </header>
-    
-        <main>
-            <aside class="left-side">
-                <h2>Character Description</h2>
-                <p>Insert photo remember</p>
-                <p>Name: Devon Hayden</p>
-                <p>Save Point: Temple University</p>
-                <p>Level: 2030</p>
-                <p>Training: Programming in Java, Programming in C, Data Structures and Algorithms, </p>
-                <p>Class: Web Developer / SWE</p>
-                <p>
-                    Lore: Hi, I'm Devon Hayden! I'm a sophomore at Temple University studying Computer Science.
-                    I'm currently in undergrad pursing a BS in CS, and was recently selected for Temple's 4+1 program pursuing 
-                    an MS in Computer Engineering. 
-                </p>
-            </aside>
+    </header>
 
-            <div class="right-side">
-                <section>
-                    <h2> Abilities:</h2>
-                    <p>Java, HTML, CSS, Swift, SQL</p>
-                </section>
-                
-                <section>
-                    <h2>Equipment:</h2>
-                    <p>React, SWift UI, Node.js, Git, Vercel</p>
-                </section>
-                
-                <section>
-                    <h2>Trophies:</h2>
-                    <p>2nd place in Philly Special Track(OwlHacks 2026), Best Use of Gemini Ai (OwlHacks 2026) </p>
-                </section>
-           
-                <section>
-                    <h2>Quest Log: </h2>
-                    <p> 
-                        Association for Computing Machinery (ACM), National Society for Black Engineers (NSBE),
-                        OwlHacks 2026, LeetCode Grinder (Full Stack LeetCode study Guide and problem tracker), 
-                        WaterWay Tours (SwiftUI ios app for self guided waterfront tours in the Philadelphia Area w/ AI speech),
-                    </p>
-                </section>
-            </div>
+    <main>
+        <!-- LEFT: character panel -->
+        <aside class="left-side panel">
+            <h2>Character</h2>
+            <p class="label">About Me</p>
 
-        </main>
+            <!-- to change the photo later, replace assets/devon-headshot.jpg with a new square image -->
+            <img class="portrait" src="assets/devon-headshot.jpg" alt="Photo of Devon Hayden">
+
+            <dl class="stats">
+                <dt>Name</dt>
+                <dd>Devon Hayden</dd>
+
+                <dt>Class</dt>
+                <dd>Web Developer / SWE</dd>
+
+                <dt>Save Point</dt>
+                <dd>Temple University</dd>
+
+                <dt>Level</dt>
+                <dd>2030</dd>
+
+                <dt>Training</dt>
+                <dd>Programming in Java, Programming in C, Data Structures &amp; Algorithms, Discrete Mathematics</dd>
+            </dl>
+
+            <p class="lore">
+                <span class="lore-title">Lore</span>
+                Hi, I'm Devon Hayden! I'm a sophomore at Temple University pursuing a B.S. in Computer Science,
+                and I was recently selected for Temple's 4+1 program to earn an M.S. in Computer Engineering.
+            </p>
+        </aside>
+
+        <!-- RIGHT: skills, awards, experience -->
+        <div class="right-side">
+            <section class="panel">
+                <h2>Abilities</h2>
+                <p class="label">Languages</p>
+                <ul class="tags">
+                    <li>Java</li>
+                    <li>C</li>
+                    <li>JavaScript</li>
+                    <li>Swift</li>
+                    <li>SQL</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Equipment</h2>
+                <p class="label">Frameworks &amp; Tools</p>
+                <ul class="tags">
+                    <li>React</li>
+                    <li>SwiftUI</li>
+                    <li>Node.js</li>
+                    <li>Express</li>
+                    <li>Tailwind CSS</li>
+                    <li>Prisma</li>
+                    <li>PostgreSQL</li>
+                    <li>Git &amp; GitHub</li>
+                    <li>Vercel</li>
+                    <li>Render</li>
+                    <li>Supabase</li>
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Trophies</h2>
+                <p class="label">Awards</p>
+                <ul class="trophies">
+                    <li>2nd Place, Philly Special Track (OwlHacks 2026)</li>
+                    <li>Best Use of Gemini AI, MLH Track (OwlHacks 2026)</li>
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Quest Log</h2>
+                <p class="label">Experience</p>
+                <ul class="quests">
+                    <li>
+                        <h3>OwlHacks 2026</h3>
+                        <p class="meta">Hackathon Team Member</p>
+                        <p>
+                            Waterway Tours, a SwiftUI iOS app for self-guided Philadelphia waterfront
+                            audio tours, built by my 5-person team. <a href="projects.html">See it on my Projects page</a>.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Association for Computing Machinery (ACM)</h3>
+                        <p class="meta">Member, Temple University · Aug 2025 – Present</p>
+                        <p>Help organize hackathons and attend industry guest speaker panels.</p>
+                    </li>
+                    <li>
+                        <h3>National Society of Black Engineers (NSBE)</h3>
+                        <p class="meta">Member</p>
+                        <p>Host study meetings, bring in guest speakers, and take part in community volunteer work.</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
     <footer>
-        <p>&copy; 2026 Devon Hayden.</p>
-        <p><a target="_blank" href="https://github.com/DevonHayden">GitHub</a></p>
-        <p><a target="_blank" href="https://www.linkedin.com/in/devon-hayden">LinkedIn</a></p>
+        <p>&copy; <span class="year">2026</span> Devon Hayden.</p>
+        <p><a class="git" target="_blank" href="https://github.com/DevonHayden">GitHub</a></p>
+        <p><a class="linkedin" target="_blank" href="https://www.linkedin.com/in/devon-hayden-90823027b">LinkedIn</a></p>
     </footer>
- </body>
+</body>
 
-    
 </html>
